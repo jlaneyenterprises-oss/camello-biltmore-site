@@ -1,0 +1,42 @@
+# Camello
+
+> Upscale Mexican restaurant and lounge in Phoenix's Biltmore neighborhood. Chef Julio Mata serves elevated cuisine rooted in Guaymas, Mexico with a theatrical, high-energy atmosphere inspired by Studio 54 and Luis Barragán. "High Style, Low Attitude."
+
+Type: Restaurant
+Cuisine: Modern Mexican
+Location: 2525 E Camelback Rd, Phoenix, AZ 85016
+Neighborhood: The Esplanade at Biltmore
+Price Range: $$$
+Capacity: 150 guests
+Phone: (602) 456-9310
+Operator: 151 Hospitality (Rick Phillips & Peter Hearn)
+Executive Chef: Julio Mata (native of Guaymas, Mexico)
+
+## Hours
+- Monday–Thursday: 11:00 AM – 10:00 PM
+- Friday: 11:00 AM – 12:00 AM
+- Saturday: 5:00 PM – 12:00 AM
+- Sunday: Closed
+
+## Menus
+- [Full Menu](https://camellobiltmore.com/menu): Elevated Mexican cuisine — appetizers, entrees, lunch, cocktails
+- [Dinner Entrees](https://camellobiltmore.com/menu#entrees): Chile en Nogada, Mole Enchiladas, Tres Moles, Pescado a la Talla, Carne Asada
+- [Lunch](https://camellobiltmore.com/menu#lunch): Tortas, tacos, pozole, salads
+- [Cocktails](https://camellobiltmore.com/menu#cocktails): Craft agave-based cocktails — Camello Margarita, Mezcal Negroni, Paloma Rosa
+
+## Reservations
+- [Book a Table](https://camellobiltmore.com/reservations): Via OpenTable
+- [OpenTable Direct](https://www.opentable.com/r/camello-phoenix): Reservation widget
+- [Private Events](https://camellobiltmore.com/events): Up to 150 guests, custom menus
+
+## About
+- [Our Story](https://camellobiltmore.com/about): 151 Hospitality's vision — Studio 54 meets Luis Barragán
+- [Chef Julio Mata](https://camellobiltmore.com/about#chef): Executive Chef bio, Guaymas heritage
+- [Gallery](https://camellobiltmore.com/gallery): Photos of interior, food, and atmosphere
+- [Contact](https://camellobiltmore.com/contact): Hours, directions, phone, parking info
+
+## Social
+- Instagram: https://www.instagram.com/camellobiltmore/
+- Facebook: https://www.facebook.com/camellobiltmore
+- Yelp: https://www.yelp.com/biz/camello-phoenix
+- OpenTable: https://www.opentable.com/r/camello-phoenix

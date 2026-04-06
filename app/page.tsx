@@ -1,65 +1,161 @@
 import Image from "next/image";
+import Link from "next/link";
+import { HeroSection } from "@/components/hero-section";
+import { HoursDisplay } from "@/components/hours-display";
+import { Button } from "@/components/ui/button";
+import { restaurant } from "@/lib/restaurant-config";
+import { menuSections } from "@/lib/menu-data";
 
-export default function Home() {
+const featuredDishes = menuSections
+  .flatMap((s) => s.items)
+  .filter((item) => item.featured);
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <HeroSection />
+
+      {/* About snippet — semantic completeness for AI citations */}
+      <section className="stripe-pattern">
+        <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
+          <h2 className="font-heading text-3xl font-bold sm:text-4xl">
+            Where Mexico Meets the Biltmore
+          </h2>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+            Camello is an upscale Mexican restaurant and lounge located at The
+            Esplanade in Phoenix&apos;s coveted Biltmore neighborhood. Opened in
+            February 2026 by 151 Hospitality, the restaurant brings together the
+            vibrant energy of Studio 54 and the bold, colorful architecture of
+            Luis Barrag&aacute;n. Executive Chef Julio Mata, a native of
+            Guaymas, Mexico, crafts a menu rooted in the coastal traditions of
+            Sonora — from hand-pressed tortillas and slow-built moles to fresh
+            seafood celebrating the Sea of Cortez. The space itself is a
+            statement: hot magenta neon, cherry blossom trees, black-and-white
+            marble floors, and a lounge atmosphere that pulses with life.
+            Camello is dinner as theater, cocktails as art, and hospitality
+            without pretension.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Featured dishes */}
+      <section className="bg-card">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="font-heading text-3xl font-bold sm:text-4xl">
+              From Chef Julio&apos;s Kitchen
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Signature dishes rooted in tradition, elevated with modern technique
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredDishes.slice(0, 4).map((dish) => (
+              <div
+                key={dish.name}
+                className="group overflow-hidden rounded-xl border border-border transition-all hover:border-primary/30 hover:shadow-lg"
+              >
+                {dish.image && (
+                  <div className="relative aspect-square overflow-hidden">
+                    <Image
+                      src={dish.image}
+                      alt={dish.name}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  </div>
+                )}
+                <div className="p-4">
+                  <h3 className="font-semibold">{dish.name}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
+                    {dish.description}
+                  </p>
+                  <p className="mt-2 font-medium text-primary">${dish.price}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Button render={<Link href="/menu" />} variant="outline" size="lg">
+              View Full Menu
+            </Button>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Hours & Location */}
+      <section className="bg-secondary/50">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <h2 className="font-heading text-3xl font-bold sm:text-4xl">
+                Visit Us
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                {restaurant.address.neighborhood}
+                <br />
+                {restaurant.address.full}
+              </p>
+              <p className="mt-2">
+                <a
+                  href={`tel:${restaurant.contact.phoneTel}`}
+                  className="text-lg font-medium text-primary hover:underline"
+                >
+                  {restaurant.contact.phone}
+                </a>
+              </p>
+              <div className="mt-8">
+                <HoursDisplay />
+              </div>
+              <div className="mt-6">
+                <Button render={<Link href="/reservations" />} className="neon-glow-box">
+                  Reserve a Table
+                </Button>
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-xl border border-border">
+              <iframe
+                src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=Camello+Biltmore+Phoenix+AZ`}
+                width="100%"
+                height="400"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Camello Biltmore location map"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative overflow-hidden bg-foreground py-20 text-background">
+        <div className="absolute inset-0 stripe-pattern opacity-10" />
+        <div className="relative mx-auto max-w-3xl px-4 text-center">
+          <h2 className="font-heading text-3xl font-bold sm:text-4xl neon-glow">
+            Your Table Awaits
+          </h2>
+          <p className="mt-4 text-lg text-background/70">
+            Join us for an unforgettable evening of elevated Mexican cuisine,
+            craft cocktails, and an atmosphere that comes alive after dark.
+          </p>
+          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <Button render={<Link href="/reservations" />} size="lg" className="neon-glow-box px-8 text-lg">
+              Reserve a Table
+            </Button>
+            <Button
+              render={<Link href="/contact" />}
+              variant="outline"
+              size="lg"
+              className="border-background/30 bg-transparent text-lg text-background hover:bg-background/10 hover:text-background px-8"
+            >
+              Get Directions
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
